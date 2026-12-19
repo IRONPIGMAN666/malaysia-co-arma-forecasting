@@ -21,16 +21,19 @@ A disciplined, end-to-end time series forecasting project analyzing **Malaysia's
    - Filtered target pollutant (`CO`), parsed dates, sorted chronologically, and removed duplicates.
    - Trimmed trailing placeholder `NaN` rows (2024 records not yet populated) using `last_valid_index()`.
    - Resampled to strict month-start (`MS`) frequency and applied forward fill (`ffill`) for internal gaps.
+![Monthly CO Concentration in Malaysia](images/co_timeseries.png)
 2. **Exploratory Diagnostics (Training Set Only)**
    - Visualized the time series alongside Malaysia's annual **Southwest Monsoon / Haze Season (Jun–Sep)**.
    - Plotted **ACF** and **PACF** strictly on `y_train` to prevent look-ahead bias.
    - Observed **ACF tailing off** and **PACF cutting off sharply after Lag 1**—a textbook signature of an **AR(1) / ARMA(1, 0)** process.
+![ACF and PACF Diagnostics](images/acf_pacf.png)
 3. **Model Selection (Grid Search over `p ∈ {1,2,3}`, `q ∈ {0,1,2}`)**
    - Evaluated candidate `ARMA(p, q)` models (`d = 0`) using **AIC**, **BIC**, and MLE convergence status.
    - Selected **`ARMA(1, 0)`** as the best model (`AIC = -208.16`, `BIC = -201.55`, converged) and kept **`ARMA(1, 1)`** (`AIC = -208.03`, `BIC = -199.21`) as the runner-up.
 4. **Evaluation & Residual Diagnostics**
    - Conducted **1-Step Walk-Forward Validation** on the test set to compare `ARMA(1, 0)` and `ARMA(1, 1)` fairly against a **Persistence Baseline** ($\hat{y}_t = y_{t-1}$).
    - Verified `ARMA(1, 0)` training residuals using the **Ljung-Box test (Lag 12)** and **Residuals ACF**.
+![Walk-Forward Forecast and Residual ACF](images/walk_forward_residuals.png)
 
 ---
 
