@@ -33,7 +33,7 @@ A disciplined, end-to-end time series forecasting project analyzing **Malaysia's
 4. **Evaluation & Residual Diagnostics**
    - Conducted **1-Step Walk-Forward Validation** on the test set to compare `ARMA(1, 0)` and `ARMA(1, 1)` fairly against a **Persistence Baseline** ($\hat{y}_t = y_{t-1}$).
    - Verified `ARMA(1, 0)` training residuals using the **Ljung-Box test (Lag 12)** and **Residuals ACF**.
-![Walk-Forward Forecast and Residual ACF](images/walk_forward_residuals.png)
+![Walk-Forward Forecast and Residual ACF](images/walk_forward_residuals_acf.png)
 
 ---
 
